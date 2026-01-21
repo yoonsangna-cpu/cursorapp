@@ -1,12 +1,12 @@
 "use client";
 
-import Fuse from "fuse.js";
+import Fuse, { FuseResultMatch } from "fuse.js";
 import { ChapterMetadata } from "./markdown";
 
 export interface SearchResult {
   chapter: ChapterMetadata;
   score: number;
-  matches?: Fuse.FuseResultMatch[];
+  matches?: readonly FuseResultMatch[];
 }
 
 let searchIndex: Fuse<ChapterMetadata> | null = null;
