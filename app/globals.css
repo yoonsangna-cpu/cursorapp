@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Markdown 스타일링 */
+.prose {
+  max-width: none;
+}
+
+.prose h1 {
+  @apply text-3xl md:text-4xl font-bold mt-8 mb-4;
+}
+
+.prose h2 {
+  @apply text-2xl md:text-3xl font-semibold mt-6 mb-3;
+}
+
+.prose h3 {
+  @apply text-xl md:text-2xl font-semibold mt-4 mb-2;
+}
+
+.prose p {
+  @apply mb-4 leading-relaxed text-base md:text-lg;
+}
+
+.prose ul, .prose ol {
+  @apply mb-4 ml-4 md:ml-6;
+}
+
+.prose li {
+  @apply mb-2;
+}
+
+.prose code {
+  @apply bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono break-words;
+}
+
+.prose pre {
+  @apply bg-gray-100 dark:bg-gray-800 p-3 md:p-4 rounded-lg overflow-x-auto mb-4 text-sm md:text-base;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 break-normal;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-gray-300 dark:border-gray-600 pl-4 italic my-4;
+}
+
+.prose a {
+  @apply text-blue-600 dark:text-blue-400 hover:underline break-words;
+}
+
+.prose img {
+  @apply rounded-lg my-4 w-full h-auto;
+}
+
+.prose table {
+  @apply w-full overflow-x-auto block md:table;
+}
+
+.prose table thead {
+  @apply block md:table-header-group;
+}
+
+.prose table tbody {
+  @apply block md:table-row-group;
+}
+
+.prose table tr {
+  @apply block md:table-row border-b border-gray-200 dark:border-gray-700;
+}
+
+.prose table td,
+.prose table th {
+  @apply block md:table-cell p-2 md:p-4;
+}
